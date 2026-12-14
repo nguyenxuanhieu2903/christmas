@@ -1,0 +1,75 @@
+.tree {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.trunk {
+  fill: var(--color-pine-green);
+  stroke: var(--color-border);
+  stroke-width: 1;
+}
+
+.tier {
+  fill: var(--color-pine-green);
+  stroke: var(--color-border);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.star {
+  fill: var(--color-pine-green);
+  stroke: var(--color-border);
+  stroke-width: 1;
+  stroke-linejoin: round;
+  transition:
+    fill var(--duration-slow) var(--easing-standard),
+    filter var(--duration-slow) var(--easing-standard);
+}
+
+.light {
+  --tone: var(--color-warm-gold);
+  fill: var(--tone);
+  opacity: 0.18;
+  transition:
+    opacity var(--duration-slow) var(--easing-standard),
+    filter var(--duration-slow) var(--easing-standard);
+}
+
+.light[data-tone='snow'] {
+  --tone: var(--color-snow-white);
+}
+
+.light[data-tone='berry'] {
+  --tone: var(--color-berry-red);
+}
+
+.tree[data-lit='true'] .star {
+  fill: var(--color-warm-gold);
+  filter: drop-shadow(0 0 8px rgb(216 185 120 / 80%));
+}
+
+.tree[data-lit='true'] .light {
+  opacity: 1;
+  filter: drop-shadow(0 0 5px var(--tone));
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tree[data-lit='true'] .light {
+    animation: none;
+    opacity: 1;
+  }
+}

@@ -7,8 +7,9 @@ interface WelcomeSubtitleProps {
 
 export default function WelcomeSubtitle({ children }: WelcomeSubtitleProps) {
   return (
-    <p className={styles.subtitle} aria-live="polite">
+    <p className={styles.subtitle}>
       {children}
     </p>
   )
 }
+
