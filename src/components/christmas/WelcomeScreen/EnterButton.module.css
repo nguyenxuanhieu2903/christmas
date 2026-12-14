@@ -28,12 +28,6 @@
   transform: scale(0.97);
 }
 
-.button[data-entered='true'] {
-  border-color: var(--color-border);
-  color: var(--color-text-muted);
-  box-shadow: none;
-}
-
 @keyframes fade-up {
   from {
     opacity: 0;
@@ -45,3 +39,4 @@
     transform: translateY(0);
   }
 }
+
