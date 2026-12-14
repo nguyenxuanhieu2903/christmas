@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ChristmasTree, LightsToggle } from '../components/christmas/ChristmasTree'
+import { MusicPlayer } from '../components/christmas/MusicPlayer'
 import styles from './ChristmasWorldPage.module.css'
 
 export default function ChristmasWorldPage() {
@@ -17,6 +18,8 @@ export default function ChristmasWorldPage() {
         <ChristmasTree isLit={isLit} />
       </div>
       <LightsToggle isLit={isLit} onToggle={() => setIsLit((current) => !current)} />
+      <MusicPlayer />
     </main>
   )
 }
+
