@@ -1,9 +1,5 @@
-import styles from './App.module.css'
+import { WelcomeScreen } from '../components/christmas/WelcomeScreen'
 
 export default function App() {
-  return (
-    <main className={styles.app}>
-      <h1 className={styles.title}>A Little Christmas Magic</h1>
-    </main>
-  )
+  return <WelcomeScreen />
 }
