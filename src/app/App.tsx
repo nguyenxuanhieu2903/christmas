@@ -1,9 +1,24 @@
-import styles from './App.module.css'
+import { useState } from 'react'
+import { Snowfall } from '../components/christmas/Snowfall'
+import { WelcomeScreen } from '../components/christmas/WelcomeScreen'
+import { useRecipient } from '../hooks/useRecipient'
+import ChristmasWorldPage from '../pages/ChristmasWorldPage'
 
 export default function App() {
+  const [hasEntered, setHasEntered] = useState(false)
+  const recipient = useRecipient()
+
   return (
-    <main className={styles.app}>
-      <h1 className={styles.title}>A Little Christmas Magic</h1>
-    </main>
+    <>
+      <Snowfall />
+      {hasEntered ? (
+        <ChristmasWorldPage letter={recipient.letter} />
+      ) : (
+        <WelcomeScreen
+          greeting={recipient.welcomeGreeting}
+          onEnter={() => setHasEntered(true)}
+        />
+      )}
+    </>
   )
 }
