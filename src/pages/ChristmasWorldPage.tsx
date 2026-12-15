@@ -2,9 +2,14 @@ import { useEffect, useRef, useState } from 'react'
 import { ChristmasLetter } from '../components/christmas/ChristmasLetter'
 import { ChristmasTree, LightsToggle } from '../components/christmas/ChristmasTree'
 import { MusicPlayer } from '../components/christmas/MusicPlayer'
+import type { ChristmasLetterContent } from '../config/letter'
 import styles from './ChristmasWorldPage.module.css'
 
-export default function ChristmasWorldPage() {
+interface ChristmasWorldPageProps {
+  letter?: ChristmasLetterContent
+}
+
+export default function ChristmasWorldPage({ letter }: ChristmasWorldPageProps) {
   const [isLit, setIsLit] = useState(false)
   const pageRef = useRef<HTMLElement>(null)
 
@@ -20,7 +25,7 @@ export default function ChristmasWorldPage() {
       </div>
       <div className={styles.actions}>
         <LightsToggle isLit={isLit} onToggle={() => setIsLit((current) => !current)} />
-        <ChristmasLetter />
+        <ChristmasLetter letter={letter} />
       </div>
       <MusicPlayer />
     </main>
