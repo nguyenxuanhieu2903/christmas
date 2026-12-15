@@ -7,7 +7,7 @@
   gap: var(--space-8);
   min-height: 100vh;
   min-height: 100dvh;
-  padding: var(--space-8) var(--space-4);
+  padding: var(--space-8) var(--space-4) 6.5rem;
   overflow: hidden;
   opacity: 0;
   animation: fade-in var(--duration-slow) var(--easing-standard) forwards;
@@ -19,6 +19,14 @@
 
 .tree {
   width: min(70vw, 22rem, 55dvh);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
 }
 
 .visuallyHidden {
